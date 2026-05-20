@@ -1,5 +1,4 @@
 import base64
-import ctypes
 import json
 import pickle
 from datetime import datetime
@@ -43,20 +42,14 @@ def load_config() -> Dict:
     return json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
 
 
-def ensure_hidden_directory(path: Path) -> None:
+def ensure_directory(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
-    try:
-        attrs = ctypes.windll.kernel32.GetFileAttributesW(str(path))
-        if attrs != -1:
-            ctypes.windll.kernel32.SetFileAttributesW(str(path), attrs | 0x02)
-    except Exception:
-        pass
 
 
 def ensure_project_layout() -> None:
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
     DATASET_ROOT.mkdir(parents=True, exist_ok=True)
-    ensure_hidden_directory(ARCHIVE_ROOT)
+    ensure_directory(ARCHIVE_ROOT)
     config = load_config()
     for source_name in config["sources"].keys():
         source_dir = DATASET_ROOT / source_name

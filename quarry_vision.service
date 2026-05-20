@@ -1,0 +1,13 @@
+[Unit]
+Description=料源地识别系统
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/quarry_vision
+ExecStart=/bin/bash /opt/quarry_vision/start_local.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
