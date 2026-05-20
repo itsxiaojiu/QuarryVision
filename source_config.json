@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "1标": {
+      "gap_threshold": 0.0016,
+      "unknown_pos_threshold": 0.75
+    },
+    "2标": {
+      "gap_threshold": 0.0085,
+      "unknown_pos_threshold": 0.75
+    },
+    "3标": {
+      "gap_threshold": 0.0039,
+      "unknown_pos_threshold": 0.75
+    },
+    "4标": {
+      "gap_threshold": 0.0086,
+      "unknown_pos_threshold": 0.75
+    },
+    "5标": {
+      "gap_threshold": 0.0068,
+      "unknown_pos_threshold": 0.75
+    },
+    "6标": {
+      "gap_threshold": 0.0041,
+      "unknown_pos_threshold": 0.75
+    }
+  }
+}
